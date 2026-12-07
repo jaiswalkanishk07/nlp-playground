@@ -1,0 +1,389 @@
+
+:root {
+    --background: #f5f7f8;
+    --surface: #ffffff;
+    --ink: #20313e;
+    --muted: #647481;
+    --border: #dce3e7;
+    --accent: #256579;
+    --green: #34836b;
+    --red: #ba5b54;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--ink);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+header {
+    background: #193746;
+    color: white;
+    padding: 30px 24px;
+}
+
+.header-inner {
+    max-width: 1440px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+header small {
+    color: #acc5ce;
+}
+
+header p {
+    color: #d1e0e5;
+    margin: 4px 0;
+}
+
+h1 {
+    margin: 6px 0;
+    font-size: 30px;
+    letter-spacing: -1px;
+}
+
+h2 {
+    font-size: 20px;
+    line-height: 1.3;
+    margin: 8px 0 16px;
+}
+
+h3 {
+    font-size: 14px;
+    margin: 12px 0 6px;
+}
+
+small {
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1.3px;
+    color: var(--muted);
+}
+
+p {
+    color: var(--muted);
+    margin: 8px 0;
+}
+
+#model-status {
+    font-family: monospace;
+    font-size: 12px;
+}
+
+main {
+    max-width: 1440px;
+    margin: auto;
+    padding: 26px 24px;
+}
+
+/* Corpus statistics */
+
+.statistics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    background: var(--surface);
+    border: 1px solid var(--border);
+}
+
+.statistics > div {
+    padding: 18px;
+    border-right: 1px solid var(--border);
+}
+
+.statistics > div:last-child {
+    border-right: none;
+}
+
+.statistics strong {
+    display: block;
+    font-size: 24px;
+    margin-top: 5px;
+}
+
+.statistics p {
+    font-size: 12px;
+    margin: 0;
+}
+
+/* Section layouts */
+
+.section-heading {
+    margin: 34px 0 18px;
+}
+
+.section-heading h2 {
+    font-size: 25px;
+    margin: 4px 0;
+}
+
+.laboratory {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr 1fr;
+    gap: 14px;
+}
+
+.two-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 20px;
+    min-width: 0;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+textarea {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 12px;
+    resize: vertical;
+    font: inherit;
+    color: var(--ink);
+}
+
+textarea:focus {
+    outline: 2px solid var(--accent);
+}
+
+button {
+    font: inherit;
+    width: 100%;
+    background: var(--accent);
+    color: white;
+    border: 1px solid var(--accent);
+    border-radius: 4px;
+    padding: 10px;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+button:hover {
+    filter: brightness(0.93);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: wait;
+}
+
+button.secondary {
+    background: white;
+    color: var(--accent);
+    border-color: var(--border);
+    text-align: left;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 20px 0;
+}
+
+/* NLP processing steps */
+
+.step {
+    border-left: 2px solid var(--border);
+    padding: 0 0 14px 14px;
+    margin-bottom: 16px;
+}
+
+.step:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.step h3 {
+    color: var(--accent);
+    margin-top: 0;
+}
+
+.step p {
+    font-size: 12px;
+}
+
+.mono {
+    background: #f0f4f6;
+    padding: 11px;
+    font-family: Consolas, monospace;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.chip {
+    background: #eaf1f4;
+    border: 1px solid #dce6eb;
+    color: var(--ink);
+    border-radius: 3px;
+    font-family: Consolas, monospace;
+    font-size: 12px;
+    padding: 4px 8px;
+    overflow-wrap: anywhere;
+}
+
+/* Prediction and probability bars */
+
+.prediction {
+    background: #f1f5f6;
+    padding: 18px;
+    margin-bottom: 20px;
+    border-left: 3px solid var(--accent);
+}
+
+.prediction h2 {
+    margin: 6px 0;
+    font-size: 26px;
+}
+
+.prediction strong {
+    font-size: 38px;
+    line-height: 1.3;
+}
+
+.positive {
+    color: var(--green);
+}
+
+.negative {
+    color: var(--red);
+}
+
+.probability {
+    margin: 14px 0;
+}
+
+.bar-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    gap: 10px;
+    margin-bottom: 5px;
+}
+
+.track {
+    height: 9px;
+    background: #e7ecef;
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.bar {
+    height: 100%;
+    width: 0;
+    background: var(--accent);
+}
+
+.green {
+    background: var(--green);
+}
+
+.red {
+    background: var(--red);
+}
+
+.formula {
+    margin: 12px 0;
+}
+
+.feature {
+    margin: 12px 0;
+}
+
+#feature-warning {
+    color: var(--red);
+    font-size: 12px;
+}
+
+/* Corpus exploration */
+
+#wordcloud-img {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.topic {
+    border-bottom: 1px solid var(--border);
+    padding: 12px 0;
+}
+
+.source {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    border: 1px solid var(--border);
+    background: white;
+    padding: 20px;
+    margin-top: 24px;
+}
+
+.source a {
+    color: var(--accent);
+    font-weight: bold;
+}
+
+footer {
+    text-align: center;
+    border-top: 1px solid var(--border);
+    padding: 25px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 1000px) {
+    .laboratory {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .laboratory > :last-child {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 650px) {
+    .statistics,
+    .laboratory,
+    .two-columns {
+        grid-template-columns: 1fr;
+    }
+
+    main {
+        padding: 16px;
+    }
+
+    .statistics > div {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+}

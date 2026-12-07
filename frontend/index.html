@@ -1,0 +1,312 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NLP Laboratory | Sentiment Analysis</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <div class="header-inner">
+        <div>
+            <small>COMPUTATIONAL LINGUISTICS / NLP</small>
+            <h1>Sentiment Laboratory</h1>
+            <p>MacBook Neo — Product Review Analysis</p>
+        </div>
+        <span id="model-status" role="status">Connecting to backend...</span>
+    </div>
+</header>
+
+<main>
+
+    <!-- Training corpus statistics -->
+    <section class="statistics">
+        <div>
+            <small>TRAINING DOCUMENTS</small>
+            <strong id="review-count">—</strong>
+            <p>Scraped product reviews</p>
+        </div>
+
+        <div>
+            <small>VOCABULARY SIZE</small>
+            <strong id="vocab-size">—</strong>
+            <p>Keras vocabulary</p>
+        </div>
+
+        <div>
+            <small>SEQUENCE LENGTH</small>
+            <strong id="max-len">—</strong>
+            <p>Maximum training length</p>
+        </div>
+
+        <div>
+            <small>CLASSIFICATION MODEL</small>
+            <strong>Naïve Bayes</strong>
+            <p>Multinomial · Alpha = 0.1</p>
+        </div>
+    </section>
+
+    <div class="section-heading">
+        <small>EXPERIMENT 01</small>
+        <h2>Interactive sentiment analysis</h2>
+        <p>Enter a review and observe how raw language becomes a prediction.</p>
+    </div>
+
+    <section class="laboratory">
+
+        <!-- Column 1: Input -->
+        <article class="panel">
+            <small>01 / INPUT</small>
+            <h2>Review document</h2>
+
+            <label for="review-input">Raw text</label>
+
+            <textarea id="review-input"
+                placeholder="Enter your product review..."
+                maxlength="5000"
+                rows="8"></textarea>
+
+            <button id="analyze-btn">▶ Run analysis</button>
+
+            <p id="analysis-status" role="status"></p>
+
+            <hr>
+
+            <h3>Sample documents</h3>
+
+            <button class="secondary" id="positive-example">
+                Positive review
+            </button>
+
+            <button class="secondary" id="negative-example">
+                Negative review
+            </button>
+
+            <button class="secondary" id="mixed-example">
+                Mixed review
+            </button>
+
+            <hr>
+
+            <h3>Experimental objective</h3>
+
+            <p>
+                Examine how preprocessing and numerical
+                representation allow a machine learning
+                model to classify textual sentiment.
+            </p>
+        </article>
+
+        <!-- Column 2: Algorithm -->
+        <article class="panel">
+            <small>02 / COMPUTATION</small>
+            <h2>Processing pipeline</h2>
+
+            <div class="step">
+                <h3>01. Regular expression cleaning</h3>
+                <p>Remove unwanted characters.</p>
+                <div id="step-regex" class="mono">—</div>
+            </div>
+
+            <div class="step">
+                <h3>02. Keras tokenization</h3>
+                <p>Convert the document into individual words.</p>
+                <div id="step-tokens" class="chips">—</div>
+            </div>
+
+            <div class="step">
+                <h3>03. Stop-word filtering</h3>
+                <p>Remove common and short words.</p>
+                <div id="step-filtered" class="chips">—</div>
+            </div>
+
+            <div class="step">
+                <h3>04. POS tagging &amp; lemmatization</h3>
+                <p>Identify grammatical roles and base word forms.</p>
+                <div id="step-lemmas" class="chips">—</div>
+            </div>
+
+            <div class="step">
+                <h3>05. Cleaned document</h3>
+                <div id="step-cleaned" class="mono">—</div>
+            </div>
+        </article>
+
+        <!-- Column 3: Classification -->
+        <article class="panel">
+            <small>03 / OUTPUT</small>
+            <h2>Classification result</h2>
+
+            <div class="prediction">
+                <small>PREDICTED SENTIMENT</small>
+                <h2 id="verdict-label">Awaiting input</h2>
+                <strong id="verdict-confidence">—</strong>
+                <p>Predicted-class probability</p>
+            </div>
+
+            <div class="probability">
+                <div class="bar-label">
+                    <span>Positive</span>
+                    <span id="positive-value">—</span>
+                </div>
+                <div class="track">
+                    <div id="positive-bar" class="bar green"></div>
+                </div>
+            </div>
+
+            <div class="probability">
+                <div class="bar-label">
+                    <span>Negative</span>
+                    <span id="negative-value">—</span>
+                </div>
+                <div class="track">
+                    <div id="negative-bar" class="bar red"></div>
+                </div>
+            </div>
+
+            <hr>
+
+            <h3>Classification method</h3>
+
+            <div class="mono formula">
+                P(c | d) ∝ P(c) × ∏ P(w | c)<sup>xw</sup>
+            </div>
+
+            <p>
+                Multinomial Naïve Bayes compares class scores
+                using the TF-IDF features of the review.
+            </p>
+
+            <p>
+                Model probabilities are not measurements
+                of real-world accuracy.
+            </p>
+
+            <p id="feature-warning" role="status"></p>
+        </article>
+
+    </section>
+
+    <!-- Numerical representation -->
+    <div class="section-heading">
+        <small>EXPERIMENT 02</small>
+        <h2>Text representation</h2>
+        <p>Examine how language is converted into numerical features.</p>
+    </div>
+
+    <section class="two-columns">
+
+        <article class="panel">
+            <small>KERAS / SEQUENCE REPRESENTATION</small>
+            <h2>Integer encoding &amp; padding</h2>
+
+            <h3>Integer encoded sequence</h3>
+            <div id="step-encoded" class="chips">—</div>
+
+            <h3>Padded sequence — first 20 values</h3>
+            <div id="step-padded" class="chips">—</div>
+
+            <p>
+                Each vocabulary word receives an integer ID.
+                Zero represents padding.
+            </p>
+
+            <p>
+                This sequence is a representation demonstration,
+                not the input to our classifier.
+            </p>
+        </article>
+
+        <article class="panel">
+            <small>SCIKIT-LEARN / DOCUMENT REPRESENTATION</small>
+            <h2>Active TF-IDF features</h2>
+
+            <div class="mono formula">
+                TF-IDF(t, d) = TF(t, d) × IDF(t)
+            </div>
+
+            <p>Top 10 matching unigram and bigram features.</p>
+
+            <div id="step-tfidf">Awaiting analysis.</div>
+
+            <p>
+                These numerical features are supplied
+                to the Naïve Bayes classifier.
+            </p>
+        </article>
+
+    </section>
+
+    <!-- Training data exploration -->
+    <div class="section-heading">
+        <small>EXPERIMENT 03</small>
+        <h2>Training corpus exploration</h2>
+        <p>Discover patterns in the collected review documents.</p>
+    </div>
+
+    <section class="two-columns">
+
+        <article class="panel">
+            <small>TEXT MINING / FREQUENCY ANALYSIS</small>
+            <h2>Corpus word cloud</h2>
+
+            <img id="wordcloud-img"
+                alt="Word cloud of the preprocessed training corpus"
+                hidden>
+
+            <p>
+                Visual representation of recurring words
+                in the cleaned review corpus.
+            </p>
+        </article>
+
+        <article class="panel">
+            <small>TOPIC MODEL / DIMENSIONALITY REDUCTION</small>
+            <h2>Latent Semantic Analysis</h2>
+
+            <div id="lsa-topics">Loading corpus...</div>
+
+            <p>
+                Truncated Singular Value Decomposition
+                extracts latent patterns from the
+                document-term matrix.
+            </p>
+        </article>
+
+    </section>
+
+    <section class="source">
+        <div>
+            <small>DATA COLLECTION</small>
+            <h3>Web scraping with BeautifulSoup</h3>
+            <p>
+                The Python backend retrieves review titles,
+                descriptions and ratings from the source website
+                during model initialization.
+            </p>
+        </div>
+
+        <a href="https://fastidious-smakager-81bc66.netlify.app/"
+           target="_blank" rel="noopener noreferrer">
+            View review corpus ↗
+        </a>
+    </section>
+
+</main>
+
+<footer>
+    NLP Laboratory · Samsung Innovation Campus
+    <br>
+    Educational implementation using Python, NLTK,
+    Keras and scikit-learn.
+</footer>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
