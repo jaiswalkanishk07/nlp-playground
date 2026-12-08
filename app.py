@@ -21,8 +21,13 @@ custom_ignore = st.text_input(
     "Custom words to ignore (optional, comma-separated)",
     placeholder="chess, board, whatsapp",
 )
-review_count = st.slider("Number of reviews to scrape", min_value=50, max_value=500, value=200, step=50)
-
+review_count = st.slider(
+    "Number of reviews to scrape",
+    min_value=100,
+    max_value=2000,
+    value=500,
+    step=100,
+)
 if st.button("Scrape Reviews & Train Model"):
     if not url.strip():
         st.error("Please enter a valid Google Play Store URL.")
