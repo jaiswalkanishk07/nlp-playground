@@ -94,6 +94,14 @@ class SentimentPipeline:
             content = r.get("content")
             score = r.get("score")
             if content and score is not None:
+                # Strip emojis / non-ASCII characters and clean extra spaces
+                content = content.encode("ascii", "ignore").decode("ascii")
+                content = re.sub(r"\s+", " ", content).strip()
+
+                # Skip reviews that were only emojis
+                if not content:
+                    continue
+
                 label = 1 if score >= 4 else 0
                 texts.append(content)
                 labels.append(label)
