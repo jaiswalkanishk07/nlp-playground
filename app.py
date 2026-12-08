@@ -17,6 +17,10 @@ url = st.text_input(
     "Google Play Store App Link",
     placeholder="https://play.google.com/store/apps/details?id=com.whatsapp",
 )
+custom_ignore = st.text_input(
+    "Custom words to ignore (optional, comma-separated)",
+    placeholder="chess, board, whatsapp",
+)
 review_count = st.slider("Number of reviews to scrape", min_value=50, max_value=500, value=200, step=50)
 
 if st.button("Scrape Reviews & Train Model"):
@@ -25,7 +29,7 @@ if st.button("Scrape Reviews & Train Model"):
     else:
         with st.spinner("Scraping reviews, preprocessing, and training Naive Bayes + LSA..."):
             try:
-                pipeline.train(url.strip(), count=review_count)
+                pipeline.train(url.strip(), count=review_count, custom_ignore=custom_ignore)
                 st.success(f"Model trained on {pipeline.review_count} reviews from {pipeline.app_id}.")
             except Exception as e:
                 st.error(f"Error: {e}")

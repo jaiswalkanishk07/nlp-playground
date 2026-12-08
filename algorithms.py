@@ -13,9 +13,10 @@ from sklearn.decomposition import TruncatedSVD
 for pkg in ["stopwords", "wordnet", "averaged_perceptron_tagger", "averaged_perceptron_tagger_eng"]:
     nltk.download(pkg, quiet=True)
 
-STOP_WORDS = set(stopwords.words("english")) - {
-    "not", "no", "nor", "never", "don't", "doesn't", "didn't", "isn't", "can't", "won't"
-}
+DOMAIN_STOP_WORDS = {"app", "application", "game", "play", "phone", "mobile", "android"}
+NEGATION_WORDS = {"not", "no", "nor", "never", "don't", "doesn't", "didn't", "isn't", "can't", "won't"}
+BASE_STOP_WORDS = (set(stopwords.words("english")) | DOMAIN_STOP_WORDS) - NEGATION_WORDS
+
 LEMMATIZER = WordNetLemmatizer()
 
 
@@ -36,7 +37,9 @@ def get_wordnet_pos(tag: str):
     return wordnet.NOUN
 
 
-def preprocess_steps(text: str) -> dict:
+def preprocess_steps(text: str, extra_stop_words: set = None) -> dict:
+    active_stop_words = BASE_STOP_WORDS | (extra_stop_words or set())
+
     # 1. RegEx Cleaning
     regex_cleaned = re.sub(r"[^a-zA-Z'\s]", " ", text)
     regex_cleaned = re.sub(r"\s+", " ", regex_cleaned).strip()
@@ -45,7 +48,7 @@ def preprocess_steps(text: str) -> dict:
     tokens = text_to_word_sequence(regex_cleaned)
 
     # 3. Stop word & short word filtering
-    filtered = [w for w in tokens if w not in STOP_WORDS and len(w) > 2]
+    filtered = [w for w in tokens if w not in active_stop_words and len(w) > 2]
 
     # 4. POS Tagging & POS-Aware Lemmatization
     pos_tags = nltk.pos_tag(filtered)
@@ -73,6 +76,7 @@ class SentimentPipeline:
         self.keras_tokenizer = None
         self.tfidf = None
         self.model = None
+        self.custom_stop_words = set()
 
     def scrape_reviews(self, url: str, count: int = 200):
         self.app_id = extract_app_id(url)
@@ -96,9 +100,15 @@ class SentimentPipeline:
             raise ValueError("Not enough English reviews found for this app.")
         return texts, labels
 
-    def train(self, url: str, count: int = 200):
+    def train(self, url: str, count: int = 200, custom_ignore: str = ""):
+        self.custom_stop_words = {
+            w.strip().lower() for w in custom_ignore.split(",") if w.strip()
+        }
+
         texts, labels = self.scrape_reviews(url, count=count)
-        cleaned_corpus = [preprocess_steps(t)["cleaned_text"] for t in texts]
+        cleaned_corpus = [
+            preprocess_steps(t, self.custom_stop_words)["cleaned_text"] for t in texts
+        ]
 
         # Keras Integer Encoding & Padding
         self.keras_tokenizer = Tokenizer(oov_token="<OOV>")
@@ -114,8 +124,8 @@ class SentimentPipeline:
             width=800, height=350, background_color="white", max_words=60
         ).generate(all_words).to_image()
 
-        # TF-IDF (Unigrams + Bigrams) & Multinomial Naive Bayes
-        self.tfidf = TfidfVectorizer(ngram_range=(1, 2))
+        # TF-IDF (Unigrams + Bigrams, ignoring words in >80% of reviews)
+        self.tfidf = TfidfVectorizer(ngram_range=(1, 2), max_df=0.8)
         X = self.tfidf.fit_transform(cleaned_corpus)
 
         self.model = MultinomialNB(alpha=0.1, fit_prior=False)
@@ -133,7 +143,7 @@ class SentimentPipeline:
         self.is_trained = True
 
     def analyze(self, text: str) -> dict:
-        steps = preprocess_steps(text)
+        steps = preprocess_steps(text, self.custom_stop_words)
 
         # Keras Integer Encoding + Padding
         seq = self.keras_tokenizer.texts_to_sequences([steps["cleaned_text"]])
