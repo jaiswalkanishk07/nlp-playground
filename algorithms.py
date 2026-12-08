@@ -77,6 +77,7 @@ class SentimentPipeline:
         self.tfidf = None
         self.model = None
         self.custom_stop_words = set()
+        self.raw_reviews = []
 
     def scrape_reviews(self, url: str, count: int = 200):
         self.app_id = extract_app_id(url)
@@ -88,16 +89,23 @@ class SentimentPipeline:
             count=count,
         )
 
-        texts, labels = [], []
+        texts, labels, raw_rows = [], [], []
         for r in result:
             content = r.get("content")
             score = r.get("score")
             if content and score is not None:
+                label = 1 if score >= 4 else 0
                 texts.append(content)
-                labels.append(1 if score >= 4 else 0)
+                labels.append(label)
+                raw_rows.append({
+                    "Rating": score,
+                    "Label": "Positive" if label == 1 else "Negative",
+                    "Review": content,
+                })
 
         if len(texts) < 5:
             raise ValueError("Not enough English reviews found for this app.")
+        self.raw_reviews = raw_rows
         return texts, labels
 
     def train(self, url: str, count: int = 200, custom_ignore: str = ""):

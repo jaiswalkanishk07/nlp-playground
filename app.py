@@ -46,6 +46,13 @@ if pipeline.is_trained:
     col1.metric("Reviews Scraped", pipeline.review_count)
     col2.metric("Vocabulary Size", pipeline.vocab_size)
     col3.metric("Max Sequence Len", pipeline.max_len)
+    with st.expander(f"View Scraped Reviews ({len(pipeline.raw_reviews)} raw inputs)", expanded=True):
+        st.dataframe(
+            pipeline.raw_reviews,
+            use_container_width=True,
+            hide_index=True,
+            height=300,
+        )
 
     # --- Procedural Analyzer ---
     st.subheader("2. Test Sentiment Classification")
