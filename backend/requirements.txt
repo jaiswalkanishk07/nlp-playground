@@ -1,8 +1,0 @@
-fastapi
-uvicorn
-requests
-beautifulsoup4
-nltk
-scikit-learn
-tensorflow
-wordcloud

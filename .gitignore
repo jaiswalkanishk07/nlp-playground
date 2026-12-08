@@ -8,11 +8,14 @@ __pycache__/
 *.py[cod]
 *$py.class
 
+# Streamlit secrets
+.streamlit/secrets.toml
+
+# Environment variables
+.env
+
 # Jupyter Notebook checkpoints
 .ipynb_checkpoints/
-
-# Environment variables & secrets
-.env
 
 # OS & Editor files
 .DS_Store

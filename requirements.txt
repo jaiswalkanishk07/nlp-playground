@@ -1,0 +1,6 @@
+streamlit
+google-play-scraper
+nltk
+scikit-learn
+tensorflow-cpu
+wordcloud
